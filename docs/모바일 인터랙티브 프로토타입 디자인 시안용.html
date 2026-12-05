@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>연금플랜 | 모바일 프로토타입</title>
+<style>
+:root{--navy:#142b4a;--green:#0e9f78;--mint:#e8f7f2;--bg:#f4f7fa;--ink:#203047;--muted:#718096;--line:#e7edf2;--white:#fff;--warn:#a66a18}
+*{box-sizing:border-box}body{margin:0;background:#e9eef3;color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{width:100%;max-width:430px;min-height:100dvh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:88px;box-shadow:0 0 40px #1a2d4215}
+header{background:var(--navy);color:#fff;padding:24px 20px 26px;border-radius:0 0 24px 24px}
+.topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c6d5e5}.brand{font-size:19px;font-weight:800;letter-spacing:-.5px;margin-top:12px}.hello{font-size:13px;color:#d4dfeb;margin-top:5px}
+main{padding:18px 16px}.page{display:none}.page.active{display:block}.section-title{font-size:18px;font-weight:800;margin:4px 2px 14px;letter-spacing:-.4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:13px;box-shadow:0 5px 18px #142b4a08}
+.hero{background:linear-gradient(135deg,#142b4a,#204b66);color:#fff;border:0;padding:20px}.eyebrow{font-size:11px;opacity:.75;letter-spacing:.4px}.hero h2{font-size:29px;margin:9px 0 4px;letter-spacing:-1px}.hero p{font-size:12px;color:#d6e4ef;margin:0}.hero .pill{display:inline-block;background:#ffffff20;padding:7px 10px;border-radius:99px;font-size:11px;margin-top:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:12px}.value{font-size:20px;font-weight:800;letter-spacing:-.5px}.green{color:var(--green)}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.mini .value{font-size:17px;margin-top:7px}
+.btn{border:0;border-radius:13px;background:var(--green);color:white;font-weight:750;font-size:14px;padding:15px 16px;width:100%;cursor:pointer}.btn.secondary{background:#e8f7f2;color:#087c5d}.btn.ghost{background:#f1f4f7;color:var(--navy)}.btn.small{width:auto;padding:9px 12px;font-size:12px}
+label{display:block;font-size:12px;font-weight:700;margin:13px 0 7px;color:#3b4a5d}.field{width:100%;border:1px solid #dce4eb;border-radius:12px;background:#fff;padding:14px 13px;font-size:15px;color:var(--ink);outline:none}.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #0e9f7818}
+.field-wrap{position:relative}.unit{position:absolute;right:13px;top:14px;color:#8592a2;font-size:13px}.hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.notice{background:#fff8e9;border:1px solid #f1dfb9;color:#75511a;padding:12px;border-radius:13px;font-size:11px;line-height:1.6;margin:12px 0}
+.progress{height:8px;background:#e9eef2;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--green);border-radius:99px;width:62%}
+.listitem{padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.barline{display:flex;align-items:center;gap:8px;margin:12px 0}.barline b{width:58px;font-size:11px}.bar{height:9px;background:#eaf0f3;border-radius:9px;flex:1;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:9px}.barline span{font-size:11px;width:78px;text-align:right}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);height:76px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tab{border:0;background:none;color:#91a0af;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;min-width:58px}.tab .ico{font-size:19px}.tab.active{color:var(--green);font-weight:800}
+.chip{font-size:10px;padding:5px 8px;border-radius:99px;background:var(--mint);color:#087c5d;font-weight:700}
+h3{font-size:14px;margin:0 0 12px}.result-num{font-size:26px;font-weight:850;letter-spacing:-.8px;margin:7px 0}.subhead{font-size:11px;color:var(--muted);margin-bottom:4px}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:28px;overflow:hidden;min-height:850px}.tabs{bottom:20px;border-radius:0 0 28px 28px}}
+</style></head><body><div class="app">
+<header><div class="topline"><span>MY RETIREMENT PLAN</span><span>● 개인 시뮬레이션</span></div><div class="brand">연금플랜 <span style="color:#54d6ad">.</span></div><div class="hello">오늘의 숫자로, 내일의 여유를 설계하세요.</div></header>
+<main>
+<section id="home" class="page active">
+<div class="row"><div class="section-title">나의 은퇴 플랜</div><span class="chip">가정 기반 예상</span></div>
+<div class="card hero"><div class="eyebrow">은퇴 목표까지 필요한 월 적립액</div><h2 id="homeRequired">₩ 1,240,000</h2><p>현재 입력한 조건을 기준으로 계산한 예상치입니다.</p><span class="pill">은퇴 목표 60세 · 남은 기간 20년</span></div>
+<div class="mini-grid"><div class="mini"><div class="muted">현재 연금 자산</div><div class="value" id="homeBalance">₩ 20,000,000</div><div class="muted">연금저축 + IRP</div></div><div class="mini"><div class="muted">현재 월 납입액</div><div class="value" id="homeMonthly">₩ 300,000</div><div class="muted">입력 기준</div></div></div>
+<div class="card"><div class="row"><h3>은퇴 목표 준비도</h3><span class="chip">샘플 프로필</span></div><div class="row"><span class="muted">목표 대비 예상 준비율</span><b class="green">62%</b></div><div class="progress"><span></span></div><div class="muted">가정과 납입액을 조정해 시나리오를 비교해 보세요.</div></div>
+<button class="btn" onclick="go('design')">내 연금 계획 계산하기 →</button>
+<div class="notice">이 화면은 디자인 검토용 프로토타입입니다. 세액공제 기준은 예시 설정이며 세무·투자 자문 또는 금융상품 추천이 아닙니다.</div>
+</section>
+<section id="design" class="page">
+<div class="section-title">내 정보로 설계하기</div>
+<div class="card"><h3>01 · 기본 정보</h3>
+<label>현재 나이</label><input class="field" id="age" type="number" value="40" min="18" max="100">
+<label>은퇴 희망 나이</label><input class="field" id="retire" type="number" value="60" min="19" max="100">
+<label>기대수명</label><input class="field" id="life" type="number" value="90" min="40" max="120">
+<label>연간 총급여</label><input class="field" id="salary" type="number" value="60000000"><div class="hint">세액공제 예상 계산을 위한 입력값입니다.</div></div>
+<div class="card"><h3>02 · 연금 적립 현황</h3>
+<label>연금저축 현재 잔액</label><input class="field" id="pension" type="number" value="12000000">
+<label>IRP 현재 잔액</label><input class="field" id="irp" type="number" value="8000000">
+<label>현재 월 납입액</label><input class="field" id="monthly" type="number" value="300000">
+</div>
+<div class="card"><h3>03 · 은퇴 목표와 가정</h3>
+<label>현재 가치 기준 목표 월 연금</label><input class="field" id="target" type="number" value="2000000">
+<label>적립 기간 연 수익률 (%)</label><input class="field" id="rate" type="number" step=".1" value="5">
+<label>은퇴 후 연 수익률 (%)</label><input class="field" id="post" type="number" step=".1" value="3">
+<label>연 물가상승률 (%)</label><input class="field" id="inflation" type="number" step=".1" value="2">
+</div>
+<button class="btn" onclick="calculate()">계산 결과 확인하기 →</button>
+<div id="formError" class="notice" style="display:none"></div>
+</section>
+<section id="simulation" class="page">
+<div class="section-title">은퇴 시뮬레이션</div>
+<div class="card"><div class="subhead">필요 월 적립액 · 기준 시나리오</div><div class="result-num green" id="simRequired">₩ 1,240,000</div><div class="muted">입력한 수익률·물가 가정에 따른 계산 결과</div></div>
+<div class="card"><h3>수익률에 따른 월 적립액 비교</h3>
+<div class="barline"><b>보수적</b><div class="bar"><i id="barLow" style="width:90%"></i></div><span id="lowVal">-2%p</span></div>
+<div class="barline"><b>기준</b><div class="bar"><i id="barMid" style="width:70%"></i></div><span id="midVal">기준</span></div>
+<div class="barline"><b>낙관적</b><div class="bar"><i id="barHigh" style="width:52%"></i></div><span id="highVal">+2%p</span></div>
+<div class="hint">시나리오는 수익률 가정 변화에 따른 계산 민감도이며 실제 수익률을 예측하거나 보장하지 않습니다.</div></div>
+<div class="card"><h3>주요 계산 결과</h3><div class="listitem row"><span class="muted">은퇴 시점 목표 월 연금</span><b id="targetAtRetire">-</b></div><div class="listitem row"><span class="muted">은퇴 필요 자금</span><b id="neededCapital">-</b></div><div class="listitem row"><span class="muted">현재 납입 유지 예상자금</span><b id="projectedCapital">-</b></div><div class="listitem row"><span class="muted">목표 대비 부족액</span><b id="shortfall">-</b></div></div>
+<button class="btn secondary" onclick="go('design')">가정 바꾸기</button>
+</section>
+<section id="tax" class="page">
+<div class="section-title">세액공제 미리보기</div>
+<div class="card hero"><div class="eyebrow">설정 예시 기준 예상 세액공제</div><h2 id="taxValue">₩ 475,200</h2><p>연간 납입액과 예시 공제율을 적용한 단순 추정치</p></div>
+<div class="card"><h3>연금 납입 현황</h3><div class="listitem row"><span class="muted">현재 월 납입액 기준 연간 환산</span><b id="taxTotal">-</b></div><div class="listitem row"><span class="muted">예시 공제 한도</span><b>9,000,000원</b></div></div>
+<div class="notice">중요: 한도·공제율은 프로토타입의 예시 설정값입니다. 실제 적용 기준과 개인별 결정세액은 달라질 수 있으므로 국세청·세무전문가를 통해 확인하세요.</div>
+</section>
+<section id="profile" class="page">
+<div class="section-title">설정 및 안내</div>
+<div class="card"><h3>계산 기준</h3><div class="listitem row"><span class="muted">계산 엔진</span><b>pensionplan · v1.0</b></div><div class="listitem row"><span class="muted">세법 설정</span><b>예시값 · 사용자 확인 필요</b></div><div class="listitem row"><span class="muted">계산 단위</span><b>KRW / 월 복리 환산</b></div></div>
+<div class="card"><h3>서비스 안내</h3><p class="muted" style="line-height:1.7">본 도구는 사용자가 입력한 가정에 따른 연금 적립 시뮬레이션을 제공합니다. 투자 성과, 세액공제, 실제 연금 수령액을 보장하지 않으며 금융상품 추천 또는 세무·투자 자문을 제공하지 않습니다.</p></div>
+<button class="btn ghost" onclick="go('home')">홈으로 돌아가기</button>
+</section>
+</main>
+<nav class="tabs">
+<button class="tab active" data-page="home" onclick="go('home')"><span class="ico">⌂</span>홈</button>
+<button class="tab" data-page="design" onclick="go('design')"><span class="ico">✎</span>설계</button>
+<button class="tab" data-page="simulation" onclick="go('simulation')"><span class="ico">▥</span>시뮬레이션</button>
+<button class="tab" data-page="tax" onclick="go('tax')"><span class="ico">₩</span>세액공제</button>
+<button class="tab" data-page="profile" onclick="go('profile')"><span class="ico">◎</span>내 정보</button>
+</nav></div>
+<script>
+const $=id=>document.getElementById(id), won=n=>'₩ '+Math.round(n||0).toLocaleString('ko-KR');
+let last={};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+function mrate(a){return Math.pow(1+a,1/12)-1}
+function fv(r,n){return Math.abs(r)<1e-12?n:(Math.pow(1+r,n)-1)/r}
+function pv(r,n){return Math.abs(r)<1e-12?n:(1-Math.pow(1+r,-n))/r}
+function runCalc(rateOverride=null){
+ const age=+$('age').value,ret=+$('retire').value,life=+$('life').value,salary=+$('salary').value;
+ const pension=+$('pension').value,irp=+$('irp').value,monthly=+$('monthly').value,target=+$('target').value;
+ const rate=(rateOverride===null?+$('rate').value:rateOverride)/100,post=+$('post').value/100,inf=+$('inflation').value/100;
+ if(!(age<ret&&ret<life))throw Error('나이는 현재 나이 < 은퇴 나이 < 기대수명 순서로 입력해 주세요.');
+ if([salary,pension,irp,monthly,target].some(v=>v<0)||target<=0)throw Error('금액은 0 이상, 목표 월 연금은 0보다 크게 입력해 주세요.');
+ if([rate,post,inf].some(v=>!Number.isFinite(v)||v<-.5||v>1))throw Error('수익률과 물가상승률은 -50%~100% 범위에서 입력해 주세요.');
+ const n=Math.round((ret-age)*12),m=Math.round((life-ret)*12),r=mrate(rate),rp=mrate(post);
+ const targetThen=target*Math.pow(1+inf,ret-age),need=targetThen*pv(rp,m);
+ const balance=pension+irp,grow=balance*Math.pow(1+r,n),projected=grow+monthly*fv(r,n);
+ const required=Math.ceil(Math.max(need-grow,0)/fv(r,n));
+ return {n,m,targetThen,need,projected,shortfall:Math.max(need-projected,0),required,extra:Math.max(required-monthly,0),balance,pension,irp,monthly,salary};
+}
+function calculate(){
+ try{
+ const x=runCalc();last=x;$('formError').style.display='none';
+ $('homeRequired').textContent=won(x.required);$('homeBalance').textContent=won(x.balance);$('homeMonthly').textContent=won(x.monthly);
+ $('simRequired').textContent=won(x.required);$('targetAtRetire').textContent=won(x.targetThen);$('neededCapital').textContent=won(x.need);$('projectedCapital').textContent=won(x.projected);$('shortfall').textContent=won(x.shortfall);
+ const vals=[runCalc((+$('rate').value)-2).required,x.required,runCalc((+$('rate').value)+2).required],max=Math.max(...vals,1);
+ $('lowVal').textContent=won(vals[0]);$('midVal').textContent=won(vals[1]);$('highVal').textContent=won(vals[2]);
+ ['barLow','barMid','barHigh'].forEach((id,i)=>$(id).style.width=Math.max(4,vals[i]/max*100)+'%');
+ const annualP=x.pension/Math.max(1,1),annualI=x.irp/Math.max(1,1);
+ const contribution=x.monthly*12,rate=x.salary<=55000000?.165:.132,credit=Math.min(contribution,9000000)*rate;
+ $('taxValue').textContent=won(credit);$('taxPension').textContent=won(annualP);$('taxIrp').textContent=won(annualI);$('taxTotal').textContent=won(contribution);
+ go('simulation');
+ }catch(e){$('formError').textContent=e.message;$('formError').style.display='block';}
+}
+</script></body></html>
