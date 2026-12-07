@@ -32,7 +32,7 @@ export default function EngineCheck() {
         <h2>파이썬 엔진과 결과 비교</h2>
         {!check ? <p className="placeholder">이 브라우저에서 계산 중…</p> : (
           <>
-            <div className="kpi-value" style={{ color: check.fails.length ? "var(--danger)" : "var(--emerald)" }}>
+            <div className="kpi-value" style={{ color: check.fails.length ? "var(--danger)" : "var(--emerald-dark)" }}>
               {check.ok} / {check.total}건 일치
             </div>
             <p className="kpi-sub">

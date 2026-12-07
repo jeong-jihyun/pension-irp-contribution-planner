@@ -6,8 +6,10 @@
   --mint: #e8f7f2;
   --canvas: #f4f7fa;
   --ink: #203047;
-  --muted: #68778b;
-  --warning: #b7791f;
+  --muted: #5d6b7f; /* 접근성: 배경 대비 4.5:1 이상 */
+  --warning: #b7791f; /* 막대·선 등 그래픽용 */
+  --warning-text: #946112; /* 글자용(대비 4.5:1 이상) */
+  --emerald-btn: #08825f; /* 흰 글씨 버튼 배경(대비 4.8:1) */
   --warning-bg: #fff8e9;
   --warning-line: #f1dfb9;
   --danger: #b42318;
@@ -69,7 +71,7 @@ button { font-family: inherit; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-height: var(--nav-h); font-size: 11px; color: var(--muted);
 }
-.bottom-nav a[aria-current="page"] { color: var(--emerald); font-weight: 700; }
+.bottom-nav a[aria-current="page"] { color: var(--emerald-dark); font-weight: 700; }
 .bottom-nav svg { width: 22px; height: 22px; }
 .side-brand { display: none; }
 
@@ -92,9 +94,9 @@ button { font-family: inherit; }
 .btn {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   width: 100%; min-height: 52px; border: 0; border-radius: var(--radius-control);
-  background: var(--emerald); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+  background: var(--emerald-btn); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
 }
-.btn:hover { background: var(--emerald-dark); }
+.btn:hover { background: #066b4f; }
 .btn:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #0e9f7855; outline-offset: 2px; }
 .btn.secondary { background: var(--mint); color: var(--emerald-dark); }
 
@@ -140,6 +142,7 @@ button { font-family: inherit; }
 .btn.ghost { background: #eef2f6; color: var(--navy); }
 .btn.ghost:hover { background: #e2e8ef; }
 .tool-row { display: flex; justify-content: flex-end; gap: var(--s2); margin: 0 0 var(--s2); }
+a.btn-text { display: inline-flex; align-items: center; }
 .btn-text { background: none; border: 0; color: var(--emerald-dark); font-size: 13px; font-weight: 600; min-height: 44px; padding: 0 8px; cursor: pointer; }
 .stepper { list-style: none; padding: 0; margin: 0 0 var(--s2); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .stepper button { width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 0; border-radius: 99px; background: #e9eef3; color: var(--muted); font-size: 13px; font-weight: 600; cursor: default; }
@@ -175,7 +178,7 @@ button { font-family: inherit; }
 .kpi-hero .pill { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 99px; background: #ffffff1f; font-size: 12px; color: #e6eef5; }
 .kpi-hero strong { color: #fff; }
 .row-between { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.progress-num { font-size: 20px; color: var(--emerald); font-variant-numeric: tabular-nums; }
+.progress-num { font-size: 20px; color: var(--emerald-dark); font-variant-numeric: tabular-nums; }
 .progress { height: 10px; background: #e9eef2; border-radius: 99px; overflow: hidden; margin-top: 8px; }
 .progress span { display: block; height: 100%; background: var(--emerald); border-radius: 99px; transition: width .4s; }
 .cap-line { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
@@ -208,7 +211,7 @@ button { font-family: inherit; }
 .detail-list > div:last-child { border-bottom: 0; }
 .detail-list span { color: var(--muted); }
 .detail-list strong { font-variant-numeric: tabular-nums; text-align: right; }
-.warn-text { color: var(--warning); font-size: 12px; margin-top: 8px; }
+.warn-text { color: var(--warning-text); font-size: 12px; margin-top: 8px; }
 .slider { margin-top: var(--s4); }
 .slider label { font-size: 13px; font-weight: 700; color: #3b4a5d; }
 .slider strong { font-variant-numeric: tabular-nums; color: var(--emerald-dark); }
@@ -219,7 +222,7 @@ button { font-family: inherit; }
 .chart .grid { stroke: #e9eef3; }
 .chart .axis { font-size: 10px; fill: var(--muted); }
 .chart .need { stroke: var(--warning); stroke-width: 1.5; stroke-dasharray: 3 3; }
-.chart .need-label { font-size: 10px; fill: var(--warning); font-weight: 700; }
+.chart .need-label { font-size: 10px; fill: var(--warning-text); font-weight: 700; }
 .chart .ln { stroke-width: 2; stroke-linecap: round; }
 .chart .ln-base { stroke: var(--emerald); stroke-width: 3.5; }
 .chart .ln-low { stroke: #6b7c93; }

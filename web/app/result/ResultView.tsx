@@ -75,7 +75,7 @@ export default function ResultView() {
         <section className="card"><div className="kpi-label">은퇴 시점 목표 월 연금</div><div className="kpi-value">{won(r.target_then)}</div><div className="kpi-sub">오늘 {won(p.target_monthly_today)} · 물가 {pct(p.inflation)} 반영</div></section>
         <section className="card"><div className="kpi-label">은퇴 시 필요자금</div><div className="kpi-value">{koreanWon(r.need)}</div><div className="kpi-sub">{r.pay_months / 12}년간 받기 위한 금액 · 은퇴 후 수익률 {pct(p.post_return_rate)}</div></section>
         <section className="card"><div className="kpi-label">지금 방식 유지 시 예상 자금</div><div className="kpi-value">{koreanWon(r.fv_now)}</div><div className="kpi-sub">잔액 {koreanWon(p.balance)} + 월 {won(p.monthly_now)} · 수익률 {pct(p.return_rate)}</div></section>
-        <section className="card"><div className="kpi-label">부족액</div><div className="kpi-value" style={{ color: r.shortfall > 0 ? "var(--warning)" : "var(--emerald)" }}>{r.shortfall > 0 ? koreanWon(r.shortfall) : "없음"}</div><div className="kpi-sub">필요자금 − 예상 자금</div></section>
+        <section className="card"><div className="kpi-label">부족액</div><div className="kpi-value" style={{ color: r.shortfall > 0 ? "var(--warning-text)" : "var(--emerald-dark)" }}>{r.shortfall > 0 ? koreanWon(r.shortfall) : "없음"}</div><div className="kpi-sub">필요자금 − 예상 자금</div></section>
       </div>
 
       <Link href="/tax" className="card link-card">
