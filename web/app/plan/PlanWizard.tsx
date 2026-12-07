@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { IntInput, MoneyInput, RateInput, koreanWon } from "@/components/Inputs";
-import { EMPTY, SAMPLE, ACCOUNT_TYPES, newAccount, totals, loadDraft, saveDraft, clearDraft, toProfile, validateStep, type Draft, type Errors, type Account, type AccountType } from "@/lib/draft";
-import { plan, type PlanResult } from "@/lib/engine";
+import { IntInput, MoneyInput, RateInput } from "@/components/Inputs";
+import { EMPTY, SAMPLE, ACCOUNT_TYPES, newAccount, totals, loadDraft, saveDraft, clearDraft, validateStep, type Draft, type Errors, type Account, type AccountType } from "@/lib/draft";
+import { useRouter } from "next/navigation";
+import { computeAndSave } from "@/lib/lastPlan";
 
 const STEPS = ["기본정보", "연금 현황", "은퇴 목표"];
 const won = (v: number) => `${v.toLocaleString("ko-KR")}원`;
@@ -12,18 +13,27 @@ export default function PlanWizard() {
   const [rateText, setRateText] = useState<Record<string, string>>({});
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState<Errors>({});
-  const [result, setResult] = useState<PlanResult | null>(null);
   const [loaded, setLoaded] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
 
-  // 이전에 입력하던 값 불러오기(이 기기 브라우저)
-  useEffect(() => { setD(loadDraft()); setLoaded(true); }, []);
+  const router = useRouter();
+  // 이전에 입력하던 값 불러오기(이 기기 브라우저). ?step=N이면 앞 단계가 맞을 때 그 단계로 바로 이동
+  useEffect(() => {
+    const saved = loadDraft();
+    setD(saved);
+    setLoaded(true);
+    const want = Number(new URLSearchParams(window.location.search).get("step"));
+    if (want >= 2 && want <= 3) {
+      let s = 1;
+      while (s < want && Object.keys(validateStep(s, saved)).length === 0) s++;
+      setStep(s);
+    }
+  }, []);
   useEffect(() => { if (loaded) saveDraft(d); }, [d, loaded]);
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => {
     setD((p) => ({ ...p, [k]: v }));
     setErrors((e) => ({ ...e, [k]: undefined }));
-    setResult(null);
   };
   const setRate = (k: "inflation" | "return_rate" | "post_return_rate") => (v: number | null, t: string) => {
     setRateText((r) => ({ ...r, [k]: t }));
@@ -46,15 +56,15 @@ export default function PlanWizard() {
     }
     if (step < 3) return go(step + 1);
     try {
-      setResult(plan(toProfile(d)));
-      requestAnimationFrame(() => document.getElementById("plan-result")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      computeAndSave(d);
+      router.push("/result");
     } catch (err) {
       setErrors({ age: (err as Error).message });
     }
   };
 
-  const fillSample = () => { setD({ ...SAMPLE, accounts: SAMPLE.accounts.map((a) => ({ ...a })) }); setRateText({}); setErrors({}); setResult(null); };
-  const reset = () => { clearDraft(); setD(EMPTY); setRateText({}); setErrors({}); setResult(null); go(1); };
+  const fillSample = () => { setD({ ...SAMPLE, accounts: SAMPLE.accounts.map((a) => ({ ...a })) }); setRateText({}); setErrors({}); };
+  const reset = () => { clearDraft(); setD(EMPTY); setRateText({}); setErrors({}); go(1); };
 
   const { balance: totalBal, monthly: totalMon, taxMonthly } = totals(d);
   const [picking, setPicking] = useState(false);
@@ -171,20 +181,6 @@ export default function PlanWizard() {
         </div>
       </form>
 
-      {result && (
-        <section id="plan-result" className="card kpi-hero" aria-live="polite">
-          <div className="kpi-label">목표 달성에 필요한 월 적립액(예상)</div>
-          <div className="kpi-value">{won(result.required_monthly)}</div>
-          <div className="kpi-sub">
-            지금 월 {won(totalMon)} → {result.extra_monthly > 0 ? `${won(result.extra_monthly)} 더 필요` : "현재 납입으로 목표 도달 예상"}
-            {" · "}은퇴 시 필요자금 {koreanWon(result.need)}
-          </div>
-          {result.warnings.length > 0 && (
-            <ul className="warn-list">{result.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
-          )}
-          <p className="kpi-sub" style={{ marginTop: 10 }}>입력한 가정으로 계산한 예상치입니다. 자세한 결과 화면은 4단계에서 연결됩니다.</p>
-        </section>
-      )}
     </div>
   );
 }

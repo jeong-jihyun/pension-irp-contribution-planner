@@ -1,18 +1,8 @@
 "use client";
 import { useId } from "react";
 
-/** 원 금액을 '1억 2,000만원'처럼 읽기 쉽게 */
-export function koreanWon(v: number): string {
-  if (!v) return "0원";
-  const eok = Math.floor(v / 100_000_000);
-  const man = Math.floor((v % 100_000_000) / 10_000);
-  const rest = v % 10_000;
-  const parts: string[] = [];
-  if (eok) parts.push(`${eok.toLocaleString("ko-KR")}억`);
-  if (man) parts.push(`${man.toLocaleString("ko-KR")}만`);
-  if (rest && !eok) parts.push(rest.toLocaleString("ko-KR"));
-  return parts.join(" ") + "원";
-}
+import { koreanWon } from "@/lib/format";
+export { koreanWon };
 
 interface Base {
   label: string;
