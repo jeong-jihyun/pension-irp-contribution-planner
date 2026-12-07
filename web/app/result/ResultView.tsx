@@ -20,6 +20,13 @@ export function Progress({ value, label }: { value: number; label: string }) {
 export default function ResultView() {
   const [last, setLast] = useState<LastPlan | null | undefined>(undefined);
   useEffect(() => setLast(loadLast()), []);
+  // ?print=1 이면 화면이 그려진 뒤 인쇄 창(PDF 저장) 열기
+  useEffect(() => {
+    if (last && new URLSearchParams(window.location.search).get("print") === "1") {
+      const t = setTimeout(() => window.print(), 400);
+      return () => clearTimeout(t);
+    }
+  }, [last]);
 
   if (last === undefined) return <div className="card skeleton" aria-busy="true">입력값을 바탕으로 계산 중…</div>;
   if (last === null)
@@ -109,6 +116,7 @@ export default function ResultView() {
 
       <div className="btn-row">
         <Link className="btn secondary" href="/simulation">시뮬레이션에서 비교하기</Link>
+        <Link className="btn ghost" href="/me#save">이 계산 저장</Link>
       </div>
       <p className="meta-line">계산 {dateKo(last.at)} · 엔진 v{last.engine} · 세액공제 설정 {DEFAULT_TAX_RULE.version}(예시) · 월말 납입 가정</p>
     </>
