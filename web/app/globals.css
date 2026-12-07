@@ -107,6 +107,16 @@ button { font-family: inherit; }
 .stage-tag { display: inline-block; font-size: 11px; background: var(--mint); color: var(--emerald-dark); padding: 3px 8px; border-radius: 99px; margin-bottom: var(--s2); }
 .section-title { font-size: 17px; font-weight: 800; margin: var(--s4) 2px var(--s3); }
 
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: var(--s3); font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; color: var(--muted); }
+.tbl th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.tbl td.same { color: var(--emerald-dark); }
+.tbl td.diff { color: var(--danger); font-weight: 700; }
+@media (max-width: 380px) { .tbl { font-size: 12px; } .tbl th, .tbl td { padding: 7px 3px; } .tbl td:first-child { min-width: 92px; } }
+.link-card { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: 64px; font-size: 15px; }
+.link-card > span:last-child { font-size: 24px; color: var(--muted); }
+
 /* ---------- 폴드·태블릿(600~899px): 본문 넓게, 2열 배치 ---------- */
 @media (min-width: 600px) and (max-width: 899px) {
   .content { max-width: 760px; padding-left: var(--s5); padding-right: var(--s5); }
