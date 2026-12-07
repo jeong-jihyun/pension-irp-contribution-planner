@@ -50,3 +50,19 @@ describe("연도별 예상 잔액", () => {
     }
   });
 });
+
+import { taxDetail } from "../lib/tax";
+import { EMPTY, type Draft } from "../lib/draft";
+describe("세액공제 상세(설정 예시값)", () => {
+  const mk = (salary: number, accs: [string, number, number?][]): Draft => ({ ...EMPTY, salary, accounts: accs.map(([type, monthly, personal], i) => ({ id: String(i), type: type as any, name: "", balance: 0, monthly, personal_monthly: personal })) });
+  it("연금저축 한도 600만, 합산 900만", () => {
+    const t = taxDetail(mk(60_000_000, [["pension", 700_000], ["irp", 300_000]])); // 연 840만 + 360만
+    expect(t.pensionEligible).toBe(6_000_000); expect(t.totalEligible).toBe(9_000_000); expect(t.excess).toBe(3_000_000);
+    expect(t.rate).toBe(0.132); expect(t.credit).toBe(1_188_000); expect(t.remaining).toBe(0);
+  });
+  it("DC는 개인 추가납입만 대상, 연봉 기준 이하 16.5%", () => {
+    const t = taxDetail(mk(40_000_000, [["dc", 500_000, 100_000], ["other", 1_000_000]]));
+    expect(t.totalEligible).toBe(1_200_000); expect(t.credit).toBe(198_000); expect(t.remaining).toBe(7_800_000); expect(t.excess).toBe(0);
+  });
+  it("계좌 없으면 0", () => expect(taxDetail(mk(60_000_000, [])).credit).toBe(0));
+});

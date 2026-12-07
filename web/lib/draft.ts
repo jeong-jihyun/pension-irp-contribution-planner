@@ -5,7 +5,7 @@ import type { Profile } from "./engine";
 export const ACCOUNT_TYPES = {
   pension: { label: "연금저축", taxCredit: true, hint: "세액공제 대상" },
   irp: { label: "IRP", taxCredit: true, hint: "세액공제 대상" },
-  dc: { label: "퇴직연금 DC", taxCredit: false, hint: "은퇴자금에 포함 · 회사 부담금 포함 월 적립액 입력 (개인 추가납입분 공제는 6단계)" },
+  dc: { label: "퇴직연금 DC", taxCredit: false, hint: "은퇴자금에 포함 · 월 납입액은 회사 부담금 포함 전체, 개인 추가납입분은 아래에 따로 (세액공제 대상)" },
   db: { label: "퇴직연금 DB", taxCredit: false, hint: "은퇴자금에 포함 · 현재 예상 퇴직급여 입력, 월 납입은 보통 0" },
   other: { label: "기타(ISA·연금보험 등)", taxCredit: false, hint: "은퇴자금에만 포함, 세액공제 계산 제외" },
 } as const;
@@ -17,6 +17,7 @@ export interface Account {
   name: string; // 별칭(선택)
   balance: number | null;
   monthly: number | null;
+  personal_monthly?: number | null; // DC: 그중 개인 추가납입(월) — 세액공제 대상
 }
 
 export const newAccount = (type: AccountType): Account => ({
@@ -88,7 +89,7 @@ const n0 = (v: number | null) => v ?? 0;
 export const totals = (d: Draft) => ({
   balance: d.accounts.reduce((t, a) => t + n0(a.balance), 0),
   monthly: d.accounts.reduce((t, a) => t + n0(a.monthly), 0),
-  taxMonthly: d.accounts.filter((a) => ACCOUNT_TYPES[a.type].taxCredit).reduce((t, a) => t + n0(a.monthly), 0),
+  taxMonthly: d.accounts.reduce((t, a) => t + (ACCOUNT_TYPES[a.type].taxCredit ? n0(a.monthly) : a.type === "dc" ? n0(a.personal_monthly ?? null) : 0), 0),
 });
 
 /** 입력값 → 계산 엔진 입력(비율 %는 소수로) */
@@ -136,6 +137,8 @@ export function validateStep(step: number, d: Draft): Errors {
   if (step === 2) {
     // 잔액·납입액은 비워 두면 0원으로 계산
     if ((d.extra_capacity ?? 0) < 0) e.extra_capacity = "0원 이상으로 입력해 주세요";
+    const bad = d.accounts.find((a) => a.type === "dc" && (a.personal_monthly ?? 0) > (a.monthly ?? 0));
+    if (bad) e.accounts = "DC 개인 추가납입은 그 계좌의 월 납입액보다 클 수 없습니다";
   }
   if (step === 3) {
     need("target_monthly_today", "목표 월 연금"); need("inflation", "물가상승률"); need("return_rate", "적립 기간 수익률"); need("post_return_rate", "은퇴 후 수익률");

@@ -130,10 +130,14 @@ export default function PlanWizard() {
                   <div className="form-grid">
                     <MoneyInput label="잔액" placeholder="예: 10,000,000" value={a.balance} onChange={(v) => updAccount(a.id, { balance: v })} />
                     <MoneyInput label="월 납입액" placeholder="예: 200,000" value={a.monthly} onChange={(v) => updAccount(a.id, { monthly: v })} />
+                    {a.type === "dc" && (
+                      <MoneyInput label="그중 개인 추가납입(월, 선택)" placeholder="예: 100,000" value={a.personal_monthly ?? null} onChange={(v) => updAccount(a.id, { personal_monthly: v })} hint="본인이 따로 더 넣는 금액 · 세액공제 대상" />
+                    )}
                   </div>
                 </fieldset>
               ))}
             </div>
+            {errors.accounts && <p className="field-error" role="alert">{errors.accounts}</p>}
             {picking ? (
               <div className="type-pick" role="group" aria-label="추가할 계좌 종류">
                 <p className="kpi-sub" style={{ margin: "0 0 8px" }}>어떤 계좌를 추가할까요?</p>
@@ -151,7 +155,7 @@ export default function PlanWizard() {
             <div className="sum-row">
               <span>합계 잔액 <strong>{won(totalBal)}</strong></span>
               <span>합계 월 납입 <strong>{won(totalMon)}</strong></span>
-              {taxMonthly !== totalMon && <span className="sum-sub">그중 세액공제 대상(연금저축·IRP) 월 {won(taxMonthly)}</span>}
+              {taxMonthly !== totalMon && <span className="sum-sub">그중 세액공제 대상(연금저축·IRP·DC 개인 추가납입) 월 {won(taxMonthly)}</span>}
             </div>
           </>
         )}
