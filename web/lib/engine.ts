@@ -145,3 +145,16 @@ export function plan(p: Profile, rule: Partial<TaxRule> = {}): PlanResult {
 export function scenarios(p: Profile, rule: Partial<TaxRule> = {}): [number, number][] {
   return [-0.02, 0, 0.02].map((d) => [d, plan({ ...p, return_rate: Math.max(p.return_rate + d, -0.5) }, rule).required_monthly]);
 }
+
+/** 연도별 예상 잔액(지금 방식 유지, 월말 납입) — 그래프용. 마지막 값은 plan().fv_now와 같다 */
+export function projection(p: Profile, monthly = p.monthly_now): { age: number; value: number }[] {
+  const r = mrate(p.return_rate);
+  const n = pyRound((p.retire_age - p.age) * 12);
+  const out = [{ age: p.age, value: p.balance }];
+  let v = p.balance;
+  for (let m = 1; m <= n; m++) {
+    v = v * (1 + r) + monthly;
+    if (m % 12 === 0 || m === n) out.push({ age: p.age + m / 12, value: v });
+  }
+  return out;
+}

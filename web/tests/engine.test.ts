@@ -39,3 +39,14 @@ describe("파이썬 테스트와 같은 성질", () => {
   it("공제율 설정 덮어쓰기", () => expect(plan(P, { credit_rate_high: 0.2 }).credit_rate).toBe(0.2));
   it("파이썬식 반올림", () => { expect(pyRound(2.5)).toBe(2); expect(pyRound(3.5)).toBe(4); expect(pyRound(2.6)).toBe(3); });
 });
+
+import { projection } from "../lib/engine";
+describe("연도별 예상 잔액", () => {
+  it("마지막 값이 지금 방식 유지 시 예상 자금과 같다", () => {
+    for (const c of (golden.cases as any[]).slice(0, 50)) {
+      const pr = projection(c.input);
+      expect(Math.abs(pr[pr.length - 1].value - c.plan.fv_now)).toBeLessThan(1);
+      expect(pr[0].value).toBe(c.input.balance);
+    }
+  });
+});
